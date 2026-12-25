@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Daddy\'s Safety Kids</string>
+    <string name="tagline">Child\'s Safety. Daddy\'s Priority.</string>
+    <string name="device_admin_description">Enables Advanced Supervision policies (authorized device lock and app restrictions) only when explicitly provisioned as Device Owner.</string>
+</resources>

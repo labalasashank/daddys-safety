@@ -1,0 +1,125 @@
+name: Android CI Build & Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security-tests:
+    name: Supabase Security Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Edge Function security unit tests
+        run: node --test supabase/tests/security.test.mjs
+
+  android-build:
+    name: Unit Tests & Debug APKs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare CI Firebase config & public local.properties
+        shell: bash
+        run: |
+          if [ -n "${{ secrets.PARENT_GOOGLE_SERVICES_JSON }}" ]; then
+            printf '%s' "${{ secrets.PARENT_GOOGLE_SERVICES_JSON }}" > app-parent/google-services.json
+          else
+            cat > app-parent/google-services.json << 'EOF'
+          {
+            "project_info": { "project_number": "000000000000", "project_id": "daddys-safety-ci" },
+            "client": [
+              {
+                "client_info": { "mobilesdk_app_id": "1:000000000000:android:0000000000000001", "android_client_info": { "package_name": "com.daddyssafety.parent" } },
+                "api_key": [{ "current_key": "CI_PLACEHOLDER_NOT_A_REAL_KEY" }]
+              },
+              {
+                "client_info": { "mobilesdk_app_id": "1:000000000000:android:0000000000000002", "android_client_info": { "package_name": "com.daddyssafety.parent.debug" } },
+                "api_key": [{ "current_key": "CI_PLACEHOLDER_NOT_A_REAL_KEY" }]
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          fi
+
+          if [ -n "${{ secrets.KIDS_GOOGLE_SERVICES_JSON }}" ]; then
+            printf '%s' "${{ secrets.KIDS_GOOGLE_SERVICES_JSON }}" > app-kids/google-services.json
+          else
+            cat > app-kids/google-services.json << 'EOF'
+          {
+            "project_info": { "project_number": "000000000000", "project_id": "daddys-safety-ci" },
+            "client": [
+              {
+                "client_info": { "mobilesdk_app_id": "1:000000000000:android:0000000000000003", "android_client_info": { "package_name": "com.daddyssafety.kids" } },
+                "api_key": [{ "current_key": "CI_PLACEHOLDER_NOT_A_REAL_KEY" }]
+              },
+              {
+                "client_info": { "mobilesdk_app_id": "1:000000000000:android:0000000000000004", "android_client_info": { "package_name": "com.daddyssafety.kids.debug" } },
+                "api_key": [{ "current_key": "CI_PLACEHOLDER_NOT_A_REAL_KEY" }]
+              }
+            ],
+            "configuration_version": "1"
+          }
+          EOF
+          fi
+
+          cat > local.properties << EOF
+          sdk.dir=${ANDROID_SDK_ROOT:-$ANDROID_HOME}
+          SUPABASE_URL=${{ vars.SUPABASE_URL || 'https://placeholder.supabase.co' }}
+          SUPABASE_ANON_KEY=${{ vars.SUPABASE_ANON_KEY || 'ci-placeholder-publishable-key' }}
+          EOF
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests & build debug APKs
+        run: |
+          ./gradlew :core:model:test :core:data:testDebugUnitTest \
+            :app-parent:testDebugUnitTest :app-kids:testDebugUnitTest \
+            :app-parent:assembleDebug :app-kids:assembleDebug \
+            --stacktrace 2>&1 | tee build.log
+
+      - name: Upload Parent Debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-parent-debug
+          path: app-parent/build/outputs/apk/debug/app-parent-debug.apk
+
+      - name: Upload Kids Debug APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-kids-debug
+          path: app-kids/build/outputs/apk/debug/app-kids-debug.apk
+
+      - name: Upload Build Log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-build-log
+          path: build.log

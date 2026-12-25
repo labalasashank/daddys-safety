@@ -1,0 +1,18 @@
+{
+  "_comment": "TEMPLATE ONLY — Download your real google-services.json from Firebase Console for package 'com.daddyssafety.parent' (and optionally 'com.daddyssafety.parent.debug') and save it as app-parent/google-services.json. Do NOT commit real credentials.",
+  "project_info": {
+    "project_number": "REPLACE_WITH_PROJECT_NUMBER",
+    "project_id": "REPLACE_WITH_PROJECT_ID",
+    "storage_bucket": "REPLACE_WITH_STORAGE_BUCKET"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "REPLACE_WITH_APP_ID",
+        "android_client_info": {
+          "package_name": "com.daddyssafety.parent"
+        }
+      }
+    }
+  ]
+}

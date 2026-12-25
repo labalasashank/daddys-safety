@@ -1,0 +1,49 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated & cache directories
+bin/
+gen/
+out/
+build/
+.gradle/
+.kotlin/
+
+# Local configuration (SDK paths, signing, secrets)
+local.properties
+*.jks
+*.keystore
+signing.properties
+*.env
+.env.*
+
+# Real Firebase configuration files (do NOT commit secrets)
+app-parent/google-services.json
+app-kids/google-services.json
+firebase/.runtimeconfig.json
+firebase/functions/node_modules/
+firebase/functions/lib/
+firebase/functions/lib-test/
+
+# Supabase local link / temp artifacts
+supabase/.temp/
+
+# Staged release binaries (publish APKs via GitHub Releases; keep release notes & checksums in git)
+release/parent/*.apk
+release/kids/*.apk
+
+# IDE & OS metadata
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,114 @@
+project_id = "daddys-safety"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 200
+
+[db]
+port = 54322
+major_version = 15
+
+[auth]
+enabled = true
+# Firebase Authentication is configured as a Third-Party Auth provider in Supabase Dashboard
+# using Firebase Project ID: daddys-safety
+# Issuer: https://securetoken.google.com/daddys-safety
+
+[functions.create-family]
+verify_jwt = false
+
+[functions.create-pairing-session]
+verify_jwt = false
+
+[functions.consume-pairing-token]
+verify_jwt = false
+
+[functions.invite-co-parent]
+verify_jwt = false
+
+[functions.accept-co-parent-invitation]
+verify_jwt = false
+
+[functions.authorize-co-parent]
+verify_jwt = false
+
+[functions.revoke-co-parent-invitation]
+verify_jwt = false
+
+[functions.remove-co-parent]
+verify_jwt = false
+
+[functions.revoke-device]
+verify_jwt = false
+
+[functions.update-device-policy]
+verify_jwt = false
+
+[functions.send-parent-notification]
+verify_jwt = false
+
+[functions.record-device-heartbeat]
+verify_jwt = false
+
+[functions.submit-device-activity]
+verify_jwt = false
+
+[functions.update-location]
+verify_jwt = false
+
+[functions.save-geofence]
+verify_jwt = false
+
+[functions.delete-geofence]
+verify_jwt = false
+
+[functions.register-parent-fcm-token]
+verify_jwt = false
+
+[functions.trigger-sos]
+verify_jwt = false
+
+[functions.cancel-sos]
+verify_jwt = false
+
+[functions.submit-time-request]
+verify_jwt = false
+
+[functions.respond-time-request]
+verify_jwt = false
+
+[functions.manage-monitoring-session]
+verify_jwt = false
+
+[functions.issue-device-lock]
+verify_jwt = false
+
+[functions.delete-account]
+verify_jwt = false
+
+[functions.get-family-state]
+verify_jwt = false
+
+[functions.save-digital-safety]
+verify_jwt = false
+
+[functions.delete-web-filter-rule]
+verify_jwt = false
+
+[functions.mark-notification-read]
+verify_jwt = false
+
+[functions.manage-emergency-contact]
+verify_jwt = false
+
+[functions.save-notification-preferences]
+verify_jwt = false
+
+[functions.send-session-signal]
+verify_jwt = false
+
+[functions.ack-device-command]
+verify_jwt = false
